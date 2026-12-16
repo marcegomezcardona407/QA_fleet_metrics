@@ -9,7 +9,7 @@ const STATES = ['Autonomy_Navigating', 'Teleop', 'Crossing_Wait', 'Loading', 'Wa
 const STATE_ES = { Autonomy_Navigating:'Navegación autónoma', Teleop:'Teleoperación', Crossing_Wait:'Esperando para cruzar', Loading:'Recibiendo pedido', Waiting_Customer:'Esperando al cliente', Charging:'Cargando batería', Idle:'En espera', Fault:'Falla' };
 const FAMS = ['CRS', 'INT', 'DLV', 'FAIL', 'CHG', 'OTRO'];
 const FAM_ES = { CRS:'Cruces', INT:'Intervenciones', DLV:'Entregas', FAIL:'Fallas', CHG:'Inicios de carga', OTRO:'Otros' };
-const EVENT_ES = { INT01:'Cruce asistido por teleoperación', INT02:'Obstáculo en la acera', INT03:'Pérdida de localización', CRS01:'Cruce de calle', FAIL01:'CPU saturada', FAIL02:'Memoria agotada', FAIL03:'Nodo caído', FAIL04:'Pérdida de red', DLV01:'Entrega completada', CHG01:'Inicio de carga' };
+const EVENT_ES = { INT01:'Cruce asistido por teleoperación', INT02:'Obstáculo en la acera', INT03:'Pérdida de localización', INT04:'Control manual (QA)', CRS01:'Cruce de calle', FAIL01:'CPU saturada', FAIL02:'Memoria agotada', FAIL03:'Nodo caído', FAIL04:'Pérdida de red', DLV01:'Entrega completada', CHG01:'Inicio de carga' };
 const AUTO = 'Autonomy_Navigating';
 
 const METRICS = {

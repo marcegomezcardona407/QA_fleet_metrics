@@ -31,7 +31,7 @@ from fleet_metrics.metrics.distance_per_intervention import (
 
 AUTONOMY_STATE = "Autonomy_Navigating"
 
-SIM_INTERVENTION_IDS = ["INT01", "INT02", "INT03"]
+SIM_INTERVENTION_IDS = ["INT01", "INT02", "INT03", "INT04"]  # INT04: manual control from the simulator
 SIM_CROSSING_IDS = ["CRS01"]
 
 INTERVENTION_IDS = list(PROD_INTERVENTION_IDS) + SIM_INTERVENTION_IDS
