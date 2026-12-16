@@ -1,0 +1,7 @@
+google-cloud-bigquery>=3.0.0
+pandas>=2.0.0
+db-dtypes>=1.0.0
+PyGithub>=2.0.0
+python-dotenv>=1.0.0
+fpdf2>=2.7.9
+pypdf>=4.0.0
