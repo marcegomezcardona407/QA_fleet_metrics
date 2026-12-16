@@ -388,15 +388,8 @@ function addTools(card, key, removable) {
 }
 for (const card of document.querySelectorAll('[data-chart]')) addTools(card, card.dataset.chart, false);
 
-/* --- descargas: capacidad del artefacto si existe; si no, enlace normal --- */
-const dlCap = (async () => { try { return window.claude?.use ? await window.claude.use('downloads') : null; } catch { return null; } })();
-async function saveFile(filename, data) {
-  const dl = await dlCap;
-  if (dl) {
-    try { await dl.save({ filename, data }); toast(`Descargado: ${filename}`); }
-    catch (e) { toast(e?.code === 'declined' ? 'Descarga cancelada.' : e?.code === 'rate_limited' ? 'Espera un momento e intenta de nuevo.' : 'No se pudo descargar el archivo.'); }
-    return;
-  }
+/* --- descargas con un enlace normal del navegador --- */
+function saveFile(filename, data) {
   const blob = data instanceof Blob ? data : new Blob([data], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
