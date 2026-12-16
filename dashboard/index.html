@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de calidad de la flota</title>
+<meta name="claude:search" content="Dashboard interactivo de calidad para una flota de robots de entrega autónomos, al estilo Tableau. Muestra tasa de autonomía, distancia por intervención y por cruce, MTBF, entregas y fallas con gráficas dinámicas que se filtran entre sí, un rango de tiempo con comparación de dos periodos, un constructor de gráficas propias y exportación a imagen y CSV. Se alimenta de los CSV del simulador de flota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <h1>Panel de calidad de la flota</h1>
+      <p id="source" class="sub">Cargando datos…</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="btn" for="upload">Cargar CSV</label>
+    <input id="upload" type="file" accept=".csv,text/csv" multiple hidden>
+    <button class="btn" id="compare-toggle" aria-pressed="false">Comparar periodos</button>
+    <button class="btn ghost" id="reset">Restablecer filtros</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="note" id="sample-note" hidden>Datos de ejemplo generados con el simulador de flota: 10 robots durante 8 horas. A las 14:30 entra una versión nueva del software, con menos intervenciones y la corrección de un nodo del lidar que fallaba en RB-104.</p>
+
+  <section class="filters" aria-label="Filtros">
+    <details class="dd" id="dd-robots"><summary>Robots: <b>Todos</b></summary><div class="dd-list"></div></details>
+    <details class="dd" id="dd-states"><summary>Estados: <b>Todos</b></summary><div class="dd-list"></div></details>
+    <details class="dd" id="dd-fams"><summary>Eventos: <b>Todos</b></summary><div class="dd-list"></div></details>
+    <span class="window" id="window-label"></span>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="periods" id="periods" hidden aria-label="Periodos a comparar">
+    <div class="period a"><span class="sw"></span><b>Periodo A</b><span class="pl" id="pa-label"></span>
+      <label>Inicio<input type="range" id="pa-start"></label><label>Fin<input type="range" id="pa-end"></label></div>
+    <div class="period b"><span class="sw"></span><b>Periodo B</b><span class="pl" id="pb-label"></span>
+      <label>Inicio<input type="range" id="pb-start"></label><label>Fin<input type="range" id="pb-end"></label></div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+
+  <section class="grid">
+    <article class="card wide" data-chart="timeline">
+      <header><div><h2>Tiempo de la flota por estado</h2><p class="hint" id="timeline-hint">Horas-robot cada 15 minutos. Arrastra los extremos del control inferior para elegir el periodo.</p></div><div class="tools"></div></header>
+      <div class="chart tall"></div>
+    </article>
+    <article class="card" data-chart="robots">
+      <header><div><h2>Por robot</h2><p class="hint">Toca una barra para filtrar ese robot.</p></div>
+        <div class="tools"><select id="robot-metric" aria-label="Métrica por robot"></select></div></header>
+      <div class="chart"></div>
+    </article>
+    <article class="card" data-chart="states">
+      <header><div><h2>Horas por estado</h2><p class="hint">Toca un estado para filtrarlo.</p></div><div class="tools"></div></header>
+      <div class="chart"></div>
+    </article>
+    <article class="card" data-chart="events">
+      <header><div><h2>Eventos en el tiempo</h2><p class="hint">Eventos por franja. Toca un color para filtrar ese tipo de evento.</p></div><div class="tools"></div></header>
+      <div class="chart"></div>
+    </article>
+    <article class="card" data-chart="nodes">
+      <header><div><h2>Nodos que más fallan</h2><p class="hint">Toca un nodo para ver solo sus fallas.</p></div><div class="tools"></div></header>
+      <div class="chart"></div>
+    </article>
+    <article class="card wide" data-chart="compare" hidden>
+      <header><div><h2>Periodo A frente a periodo B</h2><p class="hint">Cada robot con sus dos periodos.</p></div>
+        <div class="tools"><select id="compare-metric" aria-label="Métrica a comparar"></select></div></header>
+      <div class="chart"></div>
+    </article>
+  </section>
+
+  <section class="builder">
+    <div class="builder-head">
+      <div><h2>Tus gráficas</h2><p class="hint">Elige una métrica, cómo agruparla y el tipo de gráfica. También responden a los filtros.</p></div>
+      <button class="btn dark" id="add-chart">+ Nueva gráfica</button>
+    </div>
+    <div class="grid" id="custom"></div>
+  </section>
+
+  <section class="card table-card">
+    <header>
+      <div><h2>Datos filtrados</h2><p class="hint" id="table-count"></p></div>
+      <div class="tools">
+        <div class="seg" role="tablist"><button data-tab="events" class="on">Eventos</button><button data-tab="states">Estados</button></div>
+        <button class="btn" id="export-csv">Exportar CSV</button>
+      </div>
+    </header>
+    <div class="scroll"><table id="table"></table></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -116,6 +116,27 @@ Same formulas as the BigQuery scripts; on three simulated hours the results matc
 
 ---
 
+## Interactive dashboard
+
+`dashboard/` is a Tableau-style front end in plain JavaScript ([ECharts](https://echarts.apache.org/) + [PapaParse](https://www.papaparse.com/)) over the same two CSV files:
+
+- **Cross-filtering:** click a robot, a state, an event type or a failing node and every chart, KPI and table filters to it; active filters show as removable chips.
+- **Time window and comparison:** pick a window on the timeline, or switch on *Comparar periodos* to set periods A and B and see each KPI's change (better or worse) and a robot-by-robot comparison.
+- **Your own charts:** choose a metric, a grouping (robot, hour, state, event type), a chart type and a sort order; the layout is remembered in the browser.
+- **Export:** every chart as PNG or as a table, and the filtered rows as CSV.
+- **Your data:** *Cargar CSV* loads your own `robot_state_events.csv` and `bot_events.csv`; the KPIs use the same formulas as `fleet_metrics/csv_source.py`.
+
+It ships with 8 simulated hours for 10 robots, in which a new software version starts at 14:30.
+
+```bash
+python3 -m http.server 8000   # from the repository root
+# open http://localhost:8000/dashboard/
+```
+
+To publish it, enable GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`) and open `https://<user>.github.io/QA_fleet_metrics/dashboard/`.
+
+---
+
 ## Release report PDF
 
 `scripts/run_release_report.py` writes an English cover page (merged PR count, closed issue count, up to four summary bullets from closed-issue titles, numbered PRs and issues) and can append the metrics tables.
@@ -189,4 +210,5 @@ Copy `.env.example` to `.env`; never commit `.env` or `reviewers.json`.
 | `fleet_metrics/csv_source.py` | The same metrics computed from CSV files |
 | `scripts/` | CLI wrappers, PDF export, release report |
 | `qa_tools/` | GitHub QA scripts |
+| `dashboard/` | Interactive dashboard (HTML + JavaScript) with sample data |
 | `out/` | Default output folder (ignored by git) |
